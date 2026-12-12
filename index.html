@@ -3,84 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrendLoot India | Best Deals</title>
+<title>TrendLoot India - Shop Smart</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
-header{background:#171717;color:white;padding:22px;text-align:center}
-header h1{margin:0;color:#ffb400;font-size:29px}
-header p{margin:8px 0 0}
-nav{background:#292929;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{background:#ffe4a3;padding:45px 20px;text-align:center}
-.hero h2{font-size:30px;margin:0 0 12px}
-.hero p{font-size:16px}
-.section{padding:25px 15px}
-.section h2{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.product{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
-.product .photo{font-size:55px;padding:15px}
-.product h3{font-size:16px}
-.product p{color:#666;font-size:13px}
-.product a{display:inline-block;background:#ffad00;color:#171717;padding:10px 17px;border-radius:7px;text-decoration:none;font-weight:bold}
-footer{background:#171717;color:white;text-align:center;padding:22px}
+body{margin:0;background:#f7f7f7;color:#222;font-family:Arial,sans-serif}
+header{background:#171717;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#ffb900}
+header span{font-size:13px;color:#ddd}
+nav{background:#252525;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
+.hero{background:linear-gradient(120deg,#ffe19a,#fff2cf);padding:55px 20px;text-align:center}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#555;font-size:16px}
+.hero a{display:inline-block;background:#171717;color:white;padding:13px 25px;border-radius:8px;text-decoration:none;margin-top:12px}
+.section{padding:30px 5%}
+.section h2{font-size:25px;margin-bottom:22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:white;border-radius:12px;text-align:center;padding:20px 5px;box-shadow:0 2px 8px #ddd}
+.category div{font-size:32px}
+.category p{font-size:13px;font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px}
+.product{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #ddd}
+.photo{height:155px;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:65px}
+.info{padding:14px}
+.info h3{font-size:16px;margin:4px 0 9px}
+.info p{font-size:13px;color:#777}
+.price{font-size:19px;font-weight:bold;margin:12px 0;color:#111}
+.old{font-size:13px;color:#999;text-decoration:line-through;font-weight:normal}
+.buy{display:block;text-align:center;background:#ffb900;color:#171717;padding:11px;border-radius:8px;text-decoration:none;font-weight:bold}
+.note{text-align:center;color:#777;font-size:12px;margin-top:20px}
+footer{background:#171717;color:white;text-align:center;padding:28px 15px;margin-top:25px}
+footer a{color:#ffb900}
+@media(max-width:500px){.categories{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:27px}nav a{margin:0 6px}}
 </style>
 </head>
 <body>
 <header>
-<h1>TrendLoot India</h1>
-<p>Trending Products & Best Deals</p>
+<div class="logo">TrendLoot India</div>
+<span>Discover. Shop. Save.</span>
 </header>
 <nav>
 <a href="#home">Home</a>
+<a href="#categories">Categories</a>
 <a href="#products">Products</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
+<a href="#about">About</a>
 </nav>
 <section class="hero" id="home">
-<h2>Welcome to TrendLoot India!</h2>
-<p>Discover Trending Products at Budget-Friendly Prices.</p>
+<h1>Find Your Favourite Deals!</h1>
+<p>Trending products, smart shopping and budget-friendly prices.</p>
+<a href="#products">Explore Products</a>
+</section>
+<section class="section" id="categories">
+<h2>Shop By Category</h2>
+<div class="categories">
+<div class="category"><div>📱</div><p>Electronics</p></div>
+<div class="category"><div>👕</div><p>Fashion</p></div>
+<div class="category"><div>🏠</div><p>Home & Kitchen</p></div>
+<div class="category"><div>🔥</div><p>Best Deals</p></div>
+</div>
 </section>
 <section class="section" id="products">
-<h2>Explore Our Products</h2>
+<h2>Popular Products</h2>
 <div class="products">
 <div class="product">
 <div class="photo">🎧</div>
-<h3>Wireless Earbuds</h3>
-<p>Trending Gadgets</p>
-<a href="#" target="_blank">Buy Now</a>
+<div class="info"><h3>Wireless Earbuds</h3><p>Trending Electronics</p><div class="price">₹499 <span class="old">₹999</span></div><a class="buy" href="#" target="_blank">Buy Now</a></div>
 </div>
 <div class="product">
 <div class="photo">⌚</div>
-<h3>Smart Watch</h3>
-<p>Smart Lifestyle</p>
-<a href="#" target="_blank">Buy Now</a>
+<div class="info"><h3>Smart Watch</h3><p>Smart Lifestyle</p><div class="price">₹799 <span class="old">₹1,499</span></div><a class="buy" href="#" target="_blank">Buy Now</a></div>
 </div>
 <div class="product">
 <div class="photo">🎒</div>
-<h3>Fashion Bags</h3>
-<p>Latest Collection</p>
-<a href="#" target="_blank">Buy Now</a>
+<div class="info"><h3>Stylish Backpack</h3><p>Fashion Collection</p><div class="price">₹399 <span class="old">₹799</span></div><a class="buy" href="#" target="_blank">Buy Now</a></div>
 </div>
 <div class="product">
-<div class="photo">🏠</div>
-<h3>Home Products</h3>
-<p>Useful Home Items</p>
-<a href="#" target="_blank">Buy Now</a>
+<div class="photo">🍳</div>
+<div class="info"><h3>Kitchen Essentials</h3><p>Useful Home Products</p><div class="price">₹299 <span class="old">₹599</span></div><a class="buy" href="#" target="_blank">Buy Now</a></div>
 </div>
 </div>
+<p class="note">Product names, prices and pictures above are sample placeholders.</p>
 </section>
 <section class="section" id="about">
 <h2>About TrendLoot India</h2>
-<p style="text-align:center">We help you discover trending products and budget-friendly shopping deals.</p>
-</section>
-<section class="section" id="contact">
-<h2>Contact Us</h2>
-<p style="text-align:center">Instagram: @trendlootindia</p>
+<p>We help you discover trending products and shopping deals in one place.</p>
 </section>
 <footer>
+<p><strong>TrendLoot India</strong></p>
+<p>Follow us on Instagram: @trendlootindia</p>
+<p>Some links may be affiliate links. We may earn a commission on eligible purchases.</p>
 <p>© 2026 TrendLoot India</p>
-<p>Some product links may be affiliate links.</p>
 </footer>
 </body>
 </html>
