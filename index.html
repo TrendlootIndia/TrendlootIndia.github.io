@@ -462,5 +462,15 @@ onAuthStateChanged(auth, user => {
   }
 });
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("TrendLoot App Ready"))
+      .catch((error) => console.log("App Error:", error));
+  });
+}
+</script>
+</body>
 </body>
 </html>
