@@ -292,5 +292,175 @@ function filterCategory(category) {
   });
 }
 </script>
+<style>
+.auth-box {
+  max-width: 390px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #151515;
+  color: white;
+  border: 1px solid #d6a928;
+  border-radius: 16px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.auth-box h2 { color: #f5c542; }
+.auth-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #555;
+  border-radius: 7px;
+  background: #242424;
+  color: white;
+}
+.auth-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: #e9b832;
+  color: #111;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.auth-box .secondary {
+  background: #333;
+  color: white;
+}
+#authMessage { color: #f5c542; }
+</style>
+
+<div class="auth-box">
+  <h2>Welcome to TrendLoot India</h2>
+  <p>Login or create your account</p>
+
+  <input id="authEmail" type="email" placeholder="Email address">
+  <input id="authPassword" type="password" placeholder="Password">
+
+  <button id="signupBtn">Create Account</button>
+  <button id="loginBtn" class="secondary">Login</button>
+
+  <hr>
+
+  <h3>Login with Mobile OTP</h3>
+  <input id="authPhone" type="tel" placeholder="+91 Mobile Number">
+  <div id="recaptcha-container"></div>
+  <button id="sendOtpBtn">Send OTP</button>
+
+  <input id="authOtp" type="text" placeholder="Enter 6-digit OTP">
+  <button id="verifyOtpBtn">Verify OTP</button>
+
+  <p id="authMessage"></p>
+  <button id="logoutBtn" class="secondary" hidden>Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Firebase Console ka apna config yahan paste karo
+const firebaseConfig = {
+    apiKey: "AIzaSyAtRr2dUvk-pEiBhYMuNvZZmzWisS195VU",
+    authDomain: "trendloot-india.firebaseapp.com",
+    projectId: "trendloot-india",
+    storageBucket: "trendloot-india.firebasestorage.app",
+    messagingSenderId: "495359131820",
+    appId: "1:495359131820:web:d6ed5c428f50554aed1f09",
+    measurementId: "G-X2RB5J97JS"
+  };
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("authMessage");
+let confirmationResult = null;
+let recaptcha = null;
+
+document.getElementById("signupBtn").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("authEmail").value,
+      document.getElementById("authPassword").value
+    );
+    message.textContent = "Account created successfully!";
+  } catch (e) {
+    message.textContent = e.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("authEmail").value,
+      document.getElementById("authPassword").value
+    );
+    message.textContent = "Login successful!";
+  } catch (e) {
+    message.textContent = e.message;
+  }
+};
+
+document.getElementById("sendOtpBtn").onclick = async () => {
+  try {
+    if (!recaptcha) {
+      recaptcha = new RecaptchaVerifier(
+        auth, "recaptcha-container", {}
+      );
+    }
+    const phone = document.getElementById("authPhone").value.trim();
+    confirmationResult = await signInWithPhoneNumber(
+      auth, phone, recaptcha
+    );
+    message.textContent = "OTP sent. Check your phone.";
+  } catch (e) {
+    message.textContent = e.message;
+    if (recaptcha) {
+      recaptcha.clear();
+      recaptcha = null;
+    }
+  }
+};
+
+document.getElementById("verifyOtpBtn").onclick = async () => {
+  try {
+    if (!confirmationResult) {
+      message.textContent = "First request an OTP.";
+      return;
+    }
+    const otp = document.getElementById("authOtp").value.trim();
+    await confirmationResult.confirm(otp);
+    message.textContent = "Phone verified. Login successful!";
+  } catch (e) {
+    message.textContent = "OTP verification failed. Try again.";
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+  message.textContent = "Logged out.";
+};
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("logoutBtn").hidden = !user;
+  if (user) {
+    message.textContent = "Logged in: " + (user.email || user.phoneNumber);
+  }
+});
+</script>
 </body>
 </html>
