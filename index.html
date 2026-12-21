@@ -415,7 +415,10 @@ import {
   getFirestore,
   doc,
   setDoc,
-  getDoc
+  getDoc,
+  collection,
+  getDocs,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 // Firebase Console ka apna config yahan paste karo
 const firebaseConfig = {
@@ -636,13 +639,19 @@ window.addToWishlist = async function(productId) {
   <hr>
 
   <div class="profile-menu">
-    <p>👤 Personal Information</p>
-    <p>📦 My Orders</p>
-    <p>❤️ My Wishlist</p>
-    <p>📍 Saved Addresses</p>
-    <p>🎧 Help & Support</p>
-    <p>⚙️ Settings</p>
-  </div>
+  <p>👤 Personal Information</p>
+  <p>📦 My Orders</p>
+
+  <button type="button" onclick="loadWishlist()">
+    ❤️ My Wishlist
+  </button>
+
+  <div id="wishlistItems"></div>
+
+  <p>📍 Saved Addresses</p>
+  <p>🎧 Help & Support</p>
+  <p>⚙️ Settings</p>
+</div>
 
   <button onclick="logoutUser()" style="background:#ffd700;padding:12px 25px;border:0;border-radius:8px;">
     Logout
