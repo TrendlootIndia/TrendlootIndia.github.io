@@ -81,19 +81,24 @@ footer a{color:#ffb900}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">
-  <img src="logo.jpeg" alt="TrendLoot India Logo"
-  style="width:55px;height:55px;object-fit:contain;">
-  <span>TrendLoot India</span>
-</div>
-<span>Discover. Shop. Save.</span>
+  <div class="logo">
+    <img src="logo.jpeg" alt="TrendLoot India Logo"
+    style="width:55px;height:55px;object-fit:contain;">
+    <span>TrendLoot India</span>
+  </div>
+  <span>Discover. Shop. Save.</span>
+  <button onclick="openProfile()" style="background:#ffd700;color:#111;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+    👤 My Profile
+  </button>
 </header>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<a href="#about">About</a>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#about">About</a>
 </nav>
 <section class="hero" id="home">
   <p>WELCOME TO TRENDLOOT INDIA</p>
@@ -495,11 +500,27 @@ document.getElementById("logoutBtn").onclick = async () => {
   message.textContent = "Logged out.";
 };
 
+
 onAuthStateChanged(auth, user => {
   document.getElementById("logoutBtn").hidden = !user;
+
+  const profileName = document.getElementById("profileName");
+  const profileEmail = document.getElementById("profileEmail");
+
   if (user) {
     message.textContent = "Logged in: " + (user.email || user.phoneNumber);
+
+    profileName.textContent =
+      user.displayName || user.email?.split("@")[0] || "Welcome!";
+
+    profileEmail.textContent = user.email || user.phoneNumber || "";
+
+  } else {
+    profileName.textContent = "Welcome!";
+    profileEmail.textContent = "Please login to continue.";
   }
+});
+
 });
 </script>
 <script>
@@ -512,5 +533,46 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 </body>
+<!-- TRENDLOOT MY PROFILE -->
+<section id="myProfile" style="display:none;max-width:600px;margin:30px auto;padding:20px;background:#111;color:white;border-radius:15px;">
+
+  <h2 style="color:#ffd700;">My Account</h2>
+
+  <div style="display:flex;align-items:center;gap:15px;margin:20px 0;">
+    <div style="background:#ffd700;color:#111;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;">👤</div>
+    <div>
+      <h3 id="profileName">Welcome!</h3>
+      <p id="profileEmail"></p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="profile-menu">
+    <p>👤 Personal Information</p>
+    <p>📦 My Orders</p>
+    <p>❤️ My Wishlist</p>
+    <p>📍 Saved Addresses</p>
+    <p>🎧 Help & Support</p>
+    <p>⚙️ Settings</p>
+  </div>
+
+  <button onclick="logoutUser()" style="background:#ffd700;padding:12px 25px;border:0;border-radius:8px;">
+    Logout
+  </button>
+</section>
+
+<script>
+function openProfile() {
+  const profile = document.getElementById("myProfile");
+  profile.style.display = "block";
+  profile.scrollIntoView({ behavior: "smooth" });
+}
+
+function logoutUser() {
+  const logoutButton = document.getElementById("logoutBtn");
+  if (logoutButton) logoutButton.click();
+}
+</script>
 </body>
 </html>
