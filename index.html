@@ -599,6 +599,64 @@ window.addToWishlist = async function(productId) {
     alert("Wishlist error: " + error.message);
   }
 };
+window.loadWishlist = async function () {
+  const user = auth.currentUser;
+  const container = document.getElementById("wishlistItems");
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  container.innerHTML = "Loading wishlist...";
+
+  try {
+    const snapshot = await getDocs(
+      collection(db, "users", user.uid, "wishlist")
+    );
+
+    container.innerHTML = "";
+
+    if (snapshot.empty) {
+      container.textContent = "Your wishlist is empty.";
+      return;
+    }
+
+    snapshot.forEach((item) => {
+      const productId = item.data().productId;
+
+      const names = {
+        "earbuds": "Couno TWS Wireless Earbuds",
+        "smartwatch": "Smart Watch",
+        "backpack": "Apex Elite Laptop Backpack",
+        "bath-rack": "Metal Bath & Kitchen Rack",
+        "watches-pack": "Watches Pack of 3",
+        "kurta-dhoti": "Men's Kurta Dhoti Set",
+        "k9-mic": "K9 Dual Wireless Microphone"
+      };
+
+      const div = document.createElement("div");
+      const name = document.createElement("span");
+      name.textContent = names[productId] || productId;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.onclick = async () => {
+        await deleteDoc(
+          doc(db, "users", user.uid, "wishlist", productId)
+        );
+        loadWishlist();
+      };
+
+      div.appendChild(name);
+      div.appendChild(removeBtn);
+      container.appendChild(div);
+    });
+
+  } catch (error) {
+    container.textContent = "Error: " + error.message;
+  }
+};
 </script>
 </body>
 <!-- TRENDLOOT MY PROFILE -->
