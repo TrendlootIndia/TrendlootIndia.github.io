@@ -584,6 +584,29 @@ if ("serviceWorker" in navigator) {
       .catch((error) => console.log("App Error:", error));
   });
 }
+window.addToWishlist = async function(productId) {
+  const user = auth.currentUser;
+  const msg = document.getElementById("profileMessage");
+
+  if (!user) {
+    alert("Please login to save products!");
+    return;
+  }
+
+  try {
+    await setDoc(
+      doc(db, "users", user.uid, "wishlist", productId),
+      {
+        productId: productId,
+        addedAt: new Date().toISOString()
+      }
+    );
+
+    alert("❤️ Product added to your Wishlist!");
+  } catch (error) {
+    alert("Wishlist error: " + error.message);
+  }
+};
 </script>
 </body>
 <!-- TRENDLOOT MY PROFILE -->
