@@ -513,6 +513,17 @@ onAuthStateChanged(auth, user => {
   const profileEmail = document.getElementById("profileEmail");
 
   if (user) {
+    getDoc(doc(db, "users", user.uid)).then(snapshot => {
+  if (snapshot.exists()) {
+    const data = snapshot.data();
+
+    document.getElementById("profileName").textContent =
+      data.name || user.email?.split("@")[0] || "Welcome!";
+
+    document.getElementById("editProfileName").value =
+      data.name || "";
+  }
+});
     message.textContent = "Logged in: " + (user.email || user.phoneNumber);
 
     profileName.textContent =
@@ -525,6 +536,38 @@ onAuthStateChanged(auth, user => {
     profileEmail.textContent = "Please login to continue.";
   }
 });
+window.editProfile = function () {
+  const name = document.getElementById("profileName").textContent;
+  document.getElementById("editProfileName").value = name;
+};
+
+window.saveProfile = async function () {
+  const user = auth.currentUser;
+  const name = document.getElementById("editProfileName").value.trim();
+  const msg = document.getElementById("profileMessage");
+
+  if (!user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  if (!name) {
+    msg.textContent = "Please enter your name.";
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, "users", user.uid), {
+      name: name,
+      email: user.email || ""
+    }, { merge: true });
+
+    document.getElementById("profileName").textContent = name;
+    msg.textContent = "Profile updated successfully!";
+  } catch (error) {
+    msg.textContent = error.message;
+  }
+};
 </script>
 <script>
 if ("serviceWorker" in navigator) {
