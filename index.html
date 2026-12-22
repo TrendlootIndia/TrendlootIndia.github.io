@@ -383,7 +383,9 @@ function filterCategory(category) {
 
   <button id="signupBtn">Create Account</button>
   <button id="loginBtn" class="secondary">Login</button>
-
+  <button type="button" onclick="loginWithGoogle()">
+  Continue with Google
+</button>
   <hr>
 
   <h3>Login with Mobile OTP</h3>
@@ -406,6 +408,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
   signOut,
   onAuthStateChanged,
   RecaptchaVerifier,
@@ -434,6 +438,16 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+window.loginWithGoogle = async function () {
+  try {
+    await signInWithPopup(auth, googleProvider);
+    message.textContent = "Google Login successful!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
 const message = document.getElementById("authMessage");
 let confirmationResult = null;
 let recaptcha = null;
