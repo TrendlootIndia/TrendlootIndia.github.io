@@ -657,6 +657,40 @@ window.loadWishlist = async function () {
     container.textContent = "Error: " + error.message;
   }
 };
+window.saveAddress = async function () {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  const address = {
+    name: document.getElementById("addressName").value.trim(),
+    mobile: document.getElementById("addressMobile").value.trim(),
+    fullAddress: document.getElementById("addressFull").value.trim(),
+    city: document.getElementById("addressCity").value.trim(),
+    pin: document.getElementById("addressPin").value.trim()
+  };
+
+  if (Object.values(address).some(value => !value)) {
+    alert("Please fill all address details!");
+    return;
+  }
+
+  try {
+    await setDoc(
+      doc(db, "users", user.uid, "addresses", "default"),
+      address
+    );
+
+    document.getElementById("addressMessage").textContent =
+      "Address saved successfully!";
+
+  } catch (error) {
+    alert("Address error: " + error.message);
+  }
+};
 </script>
 </body>
 <!-- TRENDLOOT MY PROFILE -->
@@ -698,7 +732,14 @@ window.loadWishlist = async function () {
 
   <div class="profile-menu">
   <p>👤 Personal Information</p>
-  <p>📦 My Orders</p>
+  <button type="button" onclick="openMyOrders()">
+  📦 My Orders
+</button>
+
+<div id="myOrders" style="display:none;">
+  <h3>My Orders</h3>
+  <p id="ordersMessage">Your orders will appear here.</p>
+</div>
 
   <button type="button" onclick="loadWishlist()">
     ❤️ My Wishlist
@@ -706,7 +747,22 @@ window.loadWishlist = async function () {
 
   <div id="wishlistItems"></div>
 
-  <p>📍 Saved Addresses</p>
+<button type="button" onclick="openAddresses()">
+  📍 Saved Addresses
+</button>
+
+<div id="savedAddresses" style="display:none;">
+  <h3>Saved Addresses</h3>
+
+  <input id="addressName" type="text" placeholder="Full Name">
+  <input id="addressMobile" type="tel" placeholder="Mobile Number">
+  <textarea id="addressFull" placeholder="House / Street Address"></textarea>
+  <input id="addressCity" type="text" placeholder="City">
+  <input id="addressPin" type="text" placeholder="PIN Code">
+
+  <button type="button" onclick="saveAddress()">Save Address</button>
+  <p id="addressMessage"></p>
+</div>
   <p>🎧 Help & Support</p>
   <p>⚙️ Settings</p>
 </div>
@@ -726,6 +782,20 @@ function openProfile() {
 function logoutUser() {
   const logoutButton = document.getElementById("logoutBtn");
   if (logoutButton) logoutButton.click();
+}
+function openMyOrders() {
+  document.getElementById("myOrders").style.display = "block";
+
+  document.getElementById("myOrders").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+function openAddresses() {
+  document.getElementById("savedAddresses").style.display = "block";
+
+  document.getElementById("savedAddresses").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 </script>
 </body>
