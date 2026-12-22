@@ -763,8 +763,32 @@ window.saveAddress = async function () {
   <button type="button" onclick="saveAddress()">Save Address</button>
   <p id="addressMessage"></p>
 </div>
-  <p>🎧 Help & Support</p>
-  <p>⚙️ Settings</p>
+<button type="button" onclick="openSupport()">
+  🎧 Help & Support
+</button>
+
+<div id="helpSupport" style="display:none;">
+  <h3>Help & Support</h3>
+  <p>Need help with TrendLoot India?</p>
+  <p>Email: support.trendlootindia@gmail.com</p>
+  <a href="mailto:support.trendlootindia@gmail.com">
+    Contact Support
+  </a>
+</div>
+<button type="button" onclick="openSettings()">
+  ⚙️ Settings
+</button>
+
+<div id="accountSettings" style="display:none;">
+  <h3>Settings</h3>
+
+  <p>Account Email</p>
+  <p id="settingsEmail"></p>
+
+  <button type="button" onclick="logoutUser()">
+    Logout Account
+  </button>
+</div>
 </div>
 
   <button onclick="logoutUser()" style="background:#ffd700;padding:12px 25px;border:0;border-radius:8px;">
@@ -796,6 +820,22 @@ function openAddresses() {
   document.getElementById("savedAddresses").scrollIntoView({
     behavior: "smooth"
   });
+}
+function openSupport() {
+  document.getElementById("helpSupport").style.display = "block";
+  document.getElementById("helpSupport").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+function openSettings() {
+  document.getElementById("accountSettings").style.display = "block";
+
+  document.getElementById("accountSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  document.getElementById("settingsEmail").textContent =
+    document.getElementById("profileEmail").textContent;
 }
 </script>
 </body>
