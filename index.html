@@ -621,15 +621,6 @@ window.loadOrders = async function () {
     container.textContent = "Error: " + error.message;
   }
 };
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .then(() => console.log("TrendLoot App Ready"))
-      .catch((error) => console.log("App Error:", error));
-  });
-}
 window.addToWishlist = async function(productId) {
   const user = auth.currentUser;
   const msg = document.getElementById("profileMessage");
@@ -711,6 +702,16 @@ window.loadWishlist = async function () {
     container.textContent = "Error: " + error.message;
   }
 };
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("TrendLoot App Ready"))
+      .catch((error) => console.log("App Error:", error));
+  });
+}
+
 window.saveAddress = async function () {
   const user = auth.currentUser;
 
