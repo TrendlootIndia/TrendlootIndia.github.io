@@ -702,16 +702,6 @@ window.loadWishlist = async function () {
     container.textContent = "Error: " + error.message;
   }
 };
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .then(() => console.log("TrendLoot App Ready"))
-      .catch((error) => console.log("App Error:", error));
-  });
-}
-
 window.saveAddress = async function () {
   const user = auth.currentUser;
 
@@ -772,6 +762,15 @@ window.loadAddress = async function () {
     document.getElementById("addressMessage").textContent = error.message;
   }
 };
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("TrendLoot App Ready"))
+      .catch((error) => console.log("App Error:", error));
+  });
+}
 </script>
 </body>
 <!-- TRENDLOOT MY PROFILE -->
